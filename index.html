@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cofre secreto 🔐</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #050505,
+        #111111,
+        #1b0033,
+        #050505
+    );
+
+    background-size: 400% 400%;
+
+    animation: fundo 12s ease infinite;
+}
+
+@keyframes fundo {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+
+}
+
+.painel {
+
+    width: min(90%, 450px);
+
+    padding: 40px 30px;
+
+    background: rgba(10, 10, 10, 0.95);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    border-radius: 25px;
+
+    text-align: center;
+
+    box-shadow:
+        0 0 40px rgba(120, 0, 255, 0.25);
+
+    color: white;
+
+    animation: aparecer 0.7s ease;
+
+}
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+.icone {
+
+    font-size: 65px;
+
+    margin-bottom: 10px;
+
+}
+
+h1 {
+
+    margin: 0 0 15px;
+
+    font-size: 30px;
+
+    color: #ffffff;
+
+}
+
+p {
+
+    color: #bdbdbd;
+
+    font-size: 16px;
+
+    line-height: 1.5;
+
+}
+
+input {
+
+    width: 100%;
+
+    padding: 14px;
+
+    margin-top: 15px;
+
+    border-radius: 12px;
+
+    border: 1px solid #333;
+
+    background: #181818;
+
+    color: white;
+
+    outline: none;
+
+    text-align: center;
+
+    font-size: 17px;
+
+}
+
+input:focus {
+
+    border-color: #8a2be2;
+
+    box-shadow:
+        0 0 10px rgba(138,43,226,0.3);
+
+}
+
+button {
+
+    border: none;
+
+    padding: 14px 22px;
+
+    margin-top: 15px;
+
+    border-radius: 12px;
+
+    background: #6a11cb;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+button:hover {
+
+    transform: scale(1.06);
+
+}
+
+button:active {
+
+    transform: scale(0.95);
+
+}
+
+.erro {
+
+    color: #ff4d4d;
+
+    margin-top: 15px;
+
+    display: none;
+
+}
+
+.desbloqueado {
+
+    display: none;
+
+}
+
+.desbloqueado h1 {
+
+    color: #a855f7;
+
+}
+
+.link-investigacao {
+
+    display: block;
+
+    margin-top: 25px;
+
+    padding: 16px;
+
+    border-radius: 14px;
+
+    background: linear-gradient(
+        90deg,
+        #6a11cb,
+        #a855f7
+    );
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    font-size: 17px;
+
+    transition: 0.2s;
+
+}
+
+.link-investigacao:hover {
+
+    transform: scale(1.05);
+
+    box-shadow:
+        0 0 20px rgba(168,85,247,0.5);
+
+}
+
+.fechar {
+
+    background: #222;
+
+    color: #aaa;
+
+}
+
+.marca {
+
+    position: fixed;
+
+    bottom: 10px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: rgba(255,255,255,0.3);
+
+    font-size: 11px;
+
+    pointer-events: none;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="painel">
+
+
+    <!-- COFRE FECHADO -->
+
+    <div id="cofre">
+
+        <div class="icone">
+            🔐
+        </div>
+
+        <h1>
+            Cofre secreto
+        </h1>
+
+        <p>
+            Existe alguma coisa aqui dentro...
+        </p>
+
+        <p>
+            Mas você vai precisar da senha. 👀
+        </p>
+
+
+        <input
+            type="password"
+            id="senha"
+            placeholder="Digite a senha..."
+            autocomplete="off"
+        >
+
+
+        <button onclick="abrirCofre()">
+            🔓 ABRIR COFRE
+        </button>
+
+
+        <div id="erro" class="erro">
+            ❌ Senha incorreta.
+        </div>
+
+    </div>
+
+
+
+    <!-- COFRE DESBLOQUEADO -->
+
+    <div id="desbloqueado" class="desbloqueado">
+
+        <div class="icone">
+            🔓
+        </div>
+
+        <h1>
+            Cofre desbloqueado!
+        </h1>
+
+        <p>
+            Você conseguiu abrir. 👀
+        </p>
+
+        <p>
+            Mas aparentemente tem mais uma coisa escondida aqui...
+        </p>
+
+
+        <a
+            class="link-investigacao"
+            href="https://ax7loiro.github.io/Sorria-meu-amor/"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            🔎 INICIAR INVESTIGAÇÃO
+        </a>
+
+
+        <button
+            class="fechar"
+            onclick="fecharCofre()"
+        >
+            🔒 Fechar cofre
+        </button>
+
+    </div>
+
+
+</div>
+
+
+<div class="marca">
+    Feito por Pedro
+</div>
+
+
+
+<script>
+
+
+function abrirCofre() {
+
+    const senha =
+        document.getElementById("senha").value;
+
+    const erro =
+        document.getElementById("erro");
+
+    const cofre =
+        document.getElementById("cofre");
+
+    const desbloqueado =
+        document.getElementById("desbloqueado");
+
+
+    /* NOVA SENHA */
+
+    if (senha === "Sorria15") {
+
+        cofre.style.display = "none";
+
+        desbloqueado.style.display = "block";
+
+        erro.style.display = "none";
+
+    } else {
+
+        erro.style.display = "block";
+
+    }
+
+}
+
+
+
+function fecharCofre() {
+
+    const cofre =
+        document.getElementById("cofre");
+
+    const desbloqueado =
+        document.getElementById("desbloqueado");
+
+    const senha =
+        document.getElementById("senha");
+
+
+    desbloqueado.style.display = "none";
+
+    cofre.style.display = "block";
+
+    senha.value = "";
+
+    document.getElementById("erro")
+        .style.display = "none";
+
+}
+
+
+document
+    .getElementById("senha")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+
+            abrirCofre();
+
+        }
+
+    });
+
+
+</script>
+
+
+</body>
+</html>
